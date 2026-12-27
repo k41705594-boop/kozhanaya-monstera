@@ -47,39 +47,49 @@
       <h2 id="pick-title">Сумка «Монстера»</h2>
       <p>Клапан вырезан листом и прострочен по жилкам.</p>
     </div>
+    <div class="pick__tones" id="pick-tones" aria-hidden="true"></div>
     <div class="pick__track" id="pick-track" tabindex="0" aria-label="Фото сумки в разных цветах"></div>
     <div class="pick__side">
-      <div class="pick__line"><p class="pick__name" id="pick-name" aria-live="polite"></p><p class="pick__price" id="pick-price"></p></div>
+      <div class="pick__line"><div class="pick__names" id="pick-names" aria-hidden="true"></div><p class="vh" id="pick-name" aria-live="polite"></p><p class="pick__price" id="pick-price"></p></div>
       <div class="chips" id="chips" role="group" aria-label="Цвет кожи"></div>
       <a class="btn btn--light" id="pick-order" href="https://t.me/oksanabeelove">Узнать наличие и заказать</a>
+      <p class="quiet">Оттенок может немного отличаться от фото</p>
       <button class="link" id="pick-more" type="button">Размер, детали и ещё фото</button>
     </div>
   </section>
 
+  <section class="det" aria-labelledby="det-title">
+    <figure class="det__a"><div><img src="img/d-leaf.webp" width="1000" height="904" loading="lazy" decoding="async" alt="Лист монстеры из кожи, нашитый на обложку, крупным планом"></div><figcaption>Лист нашит на обложку ежедневника</figcaption></figure>
+    <h2 id="det-title">Прорези, строчка, металл</h2>
+    <figure class="det__b"><div><img src="img/d-tag.webp" width="640" height="640" loading="lazy" decoding="async" alt="Кожаная бирка с надписью Leather Monstera на молнии"></div><figcaption>Именная бирка на молнии</figcaption></figure>
+    <figure class="det__c"><div><img src="img/d-buckle.webp" width="760" height="570" loading="lazy" decoding="async" alt="Кожаный ремень с пряжкой и люверсами"></div><figcaption>Ремень с пряжкой, длина регулируется</figcaption></figure>
+  </section>
+
   <div id="catalog">
-    <nav class="tabs" aria-label="Разделы каталога"><div class="tabs__in" id="tabs"></div></nav>
+    <nav class="tabs" aria-label="Разделы каталога"><div class="tabs__in" id="tabs"></div><a class="tabs__ask" id="dock" href="https://t.me/oksanabeelove" aria-label="Написать Оксане в Телеграм"><span>Написать</span></a></nav>
     <div id="cats"><noscript><p class="nojs">Каталог открывается с включённым JavaScript. Все вещи есть <a href="https://t.me/KM_collectionKsu">в канале</a>.</p></noscript></div>
   </div>
 
   <section class="order" id="order" aria-labelledby="order-title">
     <div class="order__in">
-      <h2 id="order-title">Почти всё шьётся под&nbsp;заказ</h2>
-      <p class="order__lead">Поэтому корзины здесь нет. Напишите, что понравилось: Оксана проверит, есть ли нужная кожа, и ответит.</p>
-      <dl>
-        <div><dt>Оттенок</dt><dd>Кожа приходит партиями, поэтому цвет может отличаться от фото.</dd></div>
-        <div><dt>Срок и оплата</dt><dd>Оксана назовёт их до начала работы. Срок зависит от кожи: редкую иногда приходится ждать.</dd></div>
-        <div><dt>Рисунок</dt><dd>На обложках и ежедневниках он в одном экземпляре. Повтора может не быть, спросите про похожий.</dd></div>
-      </dl>
+      <h2 id="order-title">Как заказать</h2>
+      <ol>
+        <li>Выбираете вещь и&nbsp;цвет</li>
+        <li>Пишете Оксане в&nbsp;Телеграм</li>
+        <li>Она говорит, что есть, срок и&nbsp;цену</li>
+      </ol>
+      <p class="order__lead">Готового почти не бывает: Оксана шьёт под заказ. Кожа приходит разными партиями, поэтому оттенок может немного отличаться от фото.</p>
     </div>
-    <figure><img src="img/palette.webp" width="800" height="658" loading="lazy" decoding="async" alt="Образцы кожи разных цветов с подписями"><figcaption>Палитра, около 60 оттенков. Какие можно заказать сейчас, скажет Оксана</figcaption></figure>
+    <figure><img src="img/palette.webp" width="737" height="800" loading="lazy" decoding="async" alt="Образцы кожи разных цветов с подписями"><figcaption>Палитра кожи. Какие цвета можно заказать сейчас, скажет Оксана</figcaption></figure>
   </section>
+
 
   <section class="end" id="contacts" aria-labelledby="end-title">
     <img class="end__photo" src="img/oksana.webp" width="800" height="760" loading="lazy" decoding="async" alt="Оксана в мастерской с зелёной сумкой «Монстера»">
     <div class="end__text">
       <h2 id="end-title">Напишите Оксане</h2>
       <p>Она сама кроит, шьёт и собирает каждую вещь в&nbsp;своей мастерской.</p>
-      <a class="btn btn--light" id="end-write" href="https://t.me/oksanabeelove">Написать в Телеграм</a>
+      <a class="btn btn--light" id="end-write" href="https://t.me/oksanabeelove">Узнать наличие и заказать</a>
       <ul>
         <li><a href="https://t.me/KM_collectionKsu">Канал с новыми вещами</a></li>
         <li><a href="https://vk.ru/leather_monstera">ВКонтакте</a></li>
@@ -88,23 +98,30 @@
   </section>
 </main>
 
-<footer class="foot"><span class="mark" aria-hidden="true"></span><p>Кожаная МОНСТЕРа</p><p class="foot__by">Сайт сделан в BLINK</p></footer>
+<footer class="foot">
+  <nav aria-label="Разделы внизу"><a href="#bags">Сумки</a><a href="#backpacks">Рюкзаки</a><a href="#covers">Обложки</a><a href="#planners">Ежедневники</a><a href="#accessories">Аксессуары</a></nav>
+  <p class="foot__name"><span class="mark" aria-hidden="true"></span>Кожаная МОНСТЕРа</p>
+  <p class="foot__by">Сайт сделан в BLINK</p>
+</footer>
 
 <dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
+  <div class="sheet__shade" id="sheet-shade"></div>
   <div class="sheet__panel" id="sheet-panel">
+    <span class="sheet__grab" aria-hidden="true"></span>
     <button class="sheet__close" id="sheet-close" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button>
     <div class="sheet__scroll" id="sheet-scroll">
-      <div class="gal"><div class="gal__track" id="gal" tabindex="0" aria-label="Фотографии"></div><p class="gal__count" id="gal-count"></p><div class="gal__nav" id="gal-nav"><button type="button" aria-label="Предыдущее фото"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" aria-label="Следующее фото"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+      <div class="gal"><div class="gal__track" id="gal" tabindex="0" aria-label="Фотографии"></div><div class="gal__dots" id="gal-dots" aria-hidden="true"></div><div class="gal__thumbs" id="gal-thumbs"></div></div>
       <div class="sheet__info">
         <div class="sheet__top"><h2 id="sheet-title"></h2><p id="sheet-variant"></p></div>
         <p class="sheet__price" id="sheet-price"></p>
         <div class="chips chips--sheet" id="sheet-colors" role="group" aria-label="Другие цвета"></div>
+        <p class="care" id="sheet-care"></p>
         <ul class="facts" id="sheet-facts"></ul>
         <div id="sheet-text"></div>
-        <p class="note" id="sheet-note"></p>
+        <p id="sheet-note"></p>
       </div>
     </div>
-    <div class="sheet__cta"><a class="btn btn--dark" id="sheet-order" href="https://t.me/oksanabeelove">Узнать наличие и заказать</a></div>
+    <div class="sheet__cta"><p id="sheet-stock"></p><a class="btn btn--dark" id="sheet-order" href="https://t.me/oksanabeelove">Узнать наличие и заказать</a></div>
   </div>
 </dialog>
 
