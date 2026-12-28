@@ -371,3 +371,5 @@ h2{font-size:clamp(44px,12vw,72px);line-height:.96}
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
   html{scroll-behavior:auto}
 }
+.order img.pal{width:calc(100% - 2*var(--gut));max-width:680px;aspect-ratio:auto;-webkit-mask:none;mask:none;transform:none;border-radius:18px}
+@media (min-width:900px){.order img.pal{width:min(46vw,680px)}}

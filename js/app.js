@@ -154,7 +154,7 @@
 
   /* ── Медленное движение кадров за прокруткой ── */
   var drift = [], leaf = document.querySelector('.hero__leaf'), ticking = false;
-  [['.det__a img', 1], ['.order figure img', 2]].forEach(function (d) { drift.push([document.querySelector(d[0]), d[1]]); });
+  [['.det__a img', 1]].forEach(function (d) { drift.push([document.querySelector(d[0]), d[1]]); });
   function move() {
     ticking = false;
     var vh = innerHeight, y = scrollY;
