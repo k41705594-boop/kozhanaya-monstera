@@ -37,8 +37,10 @@ window.KM_CATALOG = {
 
   categories: [
     { id: 'bags', title: 'Другие сумки', tab: 'Сумки', layout: 'lead', phone: 'rail' },
+    { id: 'minis', title: 'Мини-сумка «Манки»', tab: 'Мини', layout: 'rail', dark: false,
+      note: 'Одна сумка в четырнадцати цветах. Цена одна на все.' },
     { id: 'backpacks', title: 'Рюкзак с листом', tab: 'Рюкзаки', layout: 'rail', dark: true,
-      note: 'Один рюкзак в двенадцати цветах. Цена одна на все.' },
+      note: 'Один рюкзак в четырнадцати цветах. Цена одна на все.' },
     { id: 'covers', title: 'Обложки', pair: true, layout: 'lead',
       note: 'На паспорт, со вкладышем — на автодокументы. Рисунки на фото — примеры, актуальные покажу в переписке.' },
     { id: 'planners', title: 'Ежедневники', pair: true, layout: 'lead', phone: 'slides',
@@ -49,7 +51,7 @@ window.KM_CATALOG = {
   items: [
     /* ───────── Сумка «Монстера» ───────── */
     {
-      id: 'monstera-emerald', cat: 'bags', group: 'monstera', swatch: 'emerald', tone: '#143029',
+      id: 'monstera-emerald', cat: 'bags', group: 'monstera', swatch: 'bag-emerald', tone: '#143029',
       title: 'Сумка «Монстера»', variant: 'изумруд',
       price: 8000,
       facts: ['Размер около 26 × 20 см', 'Натуральная кожа', 'Ремень 120 см, регулируется', 'Внутри молния'],
@@ -62,7 +64,7 @@ window.KM_CATALOG = {
       ask: 'сумка «Монстера», цвет изумруд'
     },
     {
-      id: 'monstera-pistachio', cat: 'bags', group: 'monstera', swatch: 'pistachio', tone: '#3c4a38',
+      id: 'monstera-pistachio', cat: 'bags', group: 'monstera', swatch: 'bag-pistachio', tone: '#3c4a38',
       title: 'Сумка «Монстера»', variant: 'фисташка',
       price: 8000,
       facts: ['Размер около 26 × 20 см', 'Натуральная кожа', 'Ремень 120 см, регулируется'],
@@ -72,7 +74,7 @@ window.KM_CATALOG = {
       ask: 'сумка «Монстера», цвет фисташка'
     },
     {
-      id: 'monstera-petrol', cat: 'bags', group: 'monstera', swatch: 'petrol', tone: '#103443',
+      id: 'monstera-petrol', cat: 'bags', group: 'monstera', swatch: 'bag-petrol', tone: '#103443',
       title: 'Сумка «Монстера»', variant: 'петроль',
       price: 8000,
       facts: ['Размер около 26 × 20 см', 'Натуральная кожа', 'Ремень 120 см, регулируется'],
@@ -82,7 +84,7 @@ window.KM_CATALOG = {
       ask: 'сумка «Монстера», цвет петроль'
     },
     {
-      id: 'monstera-burgundy', cat: 'bags', group: 'monstera', swatch: 'burgundy', tone: '#33171c',
+      id: 'monstera-burgundy', cat: 'bags', group: 'monstera', swatch: 'bag-burgundy', tone: '#33171c',
       title: 'Сумка «Монстера»', variant: 'бургунди',
       price: 8000,
       facts: ['Размер около 26 × 20 см', 'Натуральная кожа', 'Ремень 120 см, регулируется'],
@@ -92,7 +94,7 @@ window.KM_CATALOG = {
       ask: 'сумка «Монстера», цвет бургунди'
     },
     {
-      id: 'monstera-lilac', cat: 'bags', group: 'monstera', swatch: 'lilac', tone: '#403c49',
+      id: 'monstera-lilac', cat: 'bags', group: 'monstera', swatch: 'bag-lilac', tone: '#403c49',
       title: 'Сумка «Монстера»', variant: 'сирень',
       price: 8000,
       facts: ['Размер около 26 × 20 см', 'Натуральная кожа', 'Ремень 120 см, регулируется'],
@@ -102,7 +104,7 @@ window.KM_CATALOG = {
       ask: 'сумка «Монстера», цвет сирень'
     },
     {
-      id: 'monstera-sand', cat: 'bags', group: 'monstera', swatch: 'sand', tone: '#46362b',
+      id: 'monstera-sand', cat: 'bags', group: 'monstera', swatch: 'bag-sand', tone: '#46362b',
       title: 'Сумка «Монстера»', variant: 'песочный беж',
       price: 8000,
       facts: ['Размер около 26 × 20 см', 'Натуральная кожа', 'Ремень 120 см, регулируется'],
@@ -112,7 +114,7 @@ window.KM_CATALOG = {
       ask: 'сумка «Монстера», цвет песочный беж'
     },
     {
-      id: 'monstera-fuchsia', cat: 'bags', group: 'monstera', swatch: 'fuchsia', tone: '#4f1440',
+      id: 'monstera-fuchsia', cat: 'bags', group: 'monstera', swatch: 'bag-fuchsia', tone: '#4f1440',
       title: 'Сумка «Монстера»', variant: 'фуксия',
       price: 8000,
       facts: ['Размер около 26 × 20 см', 'Натуральная кожа', 'Ремень 120 см, регулируется'],
@@ -122,7 +124,7 @@ window.KM_CATALOG = {
       ask: 'сумка «Монстера», цвет фуксия'
     },
     {
-      id: 'monstera-marble', cat: 'bags', group: 'monstera', swatch: 'marble', tone: '#17261f',
+      id: 'monstera-marble', cat: 'bags', group: 'monstera', swatch: 'bag-marble', tone: '#17261f',
       title: 'Сумка «Монстера»', variant: 'изумрудный мрамор',
       price: 8000,
       facts: ['Размер около 26 × 20 см', 'Натуральная кожа', 'Ремень 120 см, регулируется'],
@@ -177,20 +179,26 @@ window.KM_CATALOG = {
       ask: 'сумка «Монстера», цвет графит'
     },
 
-    /* ───────── Другие модели сумок ───────── */
     {
-      id: 'monki', cat: 'bags', group: 'models',
-      title: 'Мини-сумка «Манки»',
-      price: 4200,
-      facts: ['14 × 20 см', 'Галантерейная кожа', 'Подклад из велюра', 'Длинный ремень'],
-      text: [
-        'Маленькая сумка с клапаном-листом — на телефон, документы и самое нужное. Основа прямоугольная, внутри мягкий велюр.',
-        'Листайте фото: одна и та же сумка в двенадцати цветах. Сошью и в другом, из палитры.'
-      ],
-      photos: ['u-mini-emerald', 'u-mini-pistachio', 'u-mini-lime', 'u-mini-khaki', 'u-mini-petrol', 'u-mini-blue', 'u-mini-lilac', 'u-mini-fuchsia', 'u-mini-burgundy', 'u-mini-sand', 'u-mini-cream', 'u-mini-graphite'],
-      post: 363,
-      ask: 'мини-сумка «Манки»'
+      id: 'monstera-blue', cat: 'bags', group: 'monstera', swatch: 'bag-blue', tone: '#24303f',
+      title: 'Сумка «Монстера»', variant: 'голубой',
+      price: 8000,
+      facts: ['Размер около 26 × 20 см', 'Натуральная кожа', 'Ремень 120 см, регулируется'],
+      text: ['Сошью в этом цвете под заказ. Фурнитура серебристая; золото, антик или чёрный никель — с доплатой.'],
+      photos: ['u-bag-blue'],
+      ask: 'сумка «Монстера», цвет голубой'
     },
+    {
+      id: 'monstera-black', cat: 'bags', group: 'monstera', swatch: 'bag-black', tone: '#18181a',
+      title: 'Сумка «Монстера»', variant: 'чёрный',
+      price: 8000,
+      facts: ['Размер около 26 × 20 см', 'Натуральная кожа', 'Ремень 120 см, регулируется'],
+      text: ['Сошью в этом цвете под заказ. Фурнитура серебристая; золото, антик или чёрный никель — с доплатой.'],
+      photos: ['u-bag-black'],
+      ask: 'сумка «Монстера», цвет чёрный'
+    },
+
+    /* ───────── Другие модели сумок ───────── */
     {
       id: 'mini-shopper', cat: 'bags', group: 'models',
       title: 'Мини-шопер с листом',
@@ -233,6 +241,134 @@ window.KM_CATALOG = {
       photos: ['509_0', '509_2'],
       post: 509,
       ask: 'сумка из кожи с тиснением под крокодила'
+    },
+
+    /* ───────── Мини-сумка «Манки» ───────── */
+    {
+      id: 'monki-emerald', cat: 'minis', group: 'mini',
+      title: 'Мини-сумка «Манки»', variant: 'изумруд',
+      price: 4200,
+      facts: ['14 × 20 см', 'Галантерейная кожа', 'Подклад из велюра', 'Длинный ремень'],
+      text: ['Маленькая сумка с клапаном-листом — на телефон, документы и самое нужное. Основа прямоугольная, внутри мягкий велюр.'],
+      photos: ['u-mini-emerald'],
+      ask: 'мини-сумка «Манки», цвет изумруд'
+    },
+    {
+      id: 'monki-pistachio', cat: 'minis', group: 'mini',
+      title: 'Мини-сумка «Манки»', variant: 'фисташка',
+      price: 4200,
+      facts: ['14 × 20 см', 'Галантерейная кожа', 'Подклад из велюра', 'Длинный ремень'],
+      text: ['Мини-сумка «Манки» в этом цвете. Сошью под заказ.'],
+      photos: ['u-mini-pistachio'],
+      ask: 'мини-сумка «Манки», цвет фисташка'
+    },
+    {
+      id: 'monki-lime', cat: 'minis', group: 'mini',
+      title: 'Мини-сумка «Манки»', variant: 'лайм',
+      price: 4200,
+      facts: ['14 × 20 см', 'Галантерейная кожа', 'Подклад из велюра', 'Длинный ремень'],
+      text: ['Мини-сумка «Манки» в этом цвете. Сошью под заказ.'],
+      photos: ['u-mini-lime'],
+      ask: 'мини-сумка «Манки», цвет лайм'
+    },
+    {
+      id: 'monki-khaki', cat: 'minis', group: 'mini',
+      title: 'Мини-сумка «Манки»', variant: 'хаки',
+      price: 4200,
+      facts: ['14 × 20 см', 'Галантерейная кожа', 'Подклад из велюра', 'Длинный ремень'],
+      text: ['Мини-сумка «Манки» в этом цвете. Сошью под заказ.'],
+      photos: ['u-mini-khaki'],
+      ask: 'мини-сумка «Манки», цвет хаки'
+    },
+    {
+      id: 'monki-petrol', cat: 'minis', group: 'mini',
+      title: 'Мини-сумка «Манки»', variant: 'петроль',
+      price: 4200,
+      facts: ['14 × 20 см', 'Галантерейная кожа', 'Подклад из велюра', 'Длинный ремень'],
+      text: ['Мини-сумка «Манки» в этом цвете. Сошью под заказ.'],
+      photos: ['u-mini-petrol'],
+      ask: 'мини-сумка «Манки», цвет петроль'
+    },
+    {
+      id: 'monki-blue', cat: 'minis', group: 'mini',
+      title: 'Мини-сумка «Манки»', variant: 'голубой',
+      price: 4200,
+      facts: ['14 × 20 см', 'Галантерейная кожа', 'Подклад из велюра', 'Длинный ремень'],
+      text: ['Мини-сумка «Манки» в этом цвете. Сошью под заказ.'],
+      photos: ['u-mini-blue'],
+      ask: 'мини-сумка «Манки», цвет голубой'
+    },
+    {
+      id: 'monki-jeans', cat: 'minis', group: 'mini',
+      title: 'Мини-сумка «Манки»', variant: 'джинс',
+      price: 4200,
+      facts: ['14 × 20 см', 'Галантерейная кожа', 'Подклад из велюра', 'Длинный ремень'],
+      text: ['Мини-сумка «Манки» в этом цвете. Сошью под заказ.'],
+      photos: ['u-mini-jeans'],
+      ask: 'мини-сумка «Манки», цвет джинс'
+    },
+    {
+      id: 'monki-lilac', cat: 'minis', group: 'mini',
+      title: 'Мини-сумка «Манки»', variant: 'сирень',
+      price: 4200,
+      facts: ['14 × 20 см', 'Галантерейная кожа', 'Подклад из велюра', 'Длинный ремень'],
+      text: ['Мини-сумка «Манки» в этом цвете. Сошью под заказ.'],
+      photos: ['u-mini-lilac'],
+      ask: 'мини-сумка «Манки», цвет сирень'
+    },
+    {
+      id: 'monki-fuchsia', cat: 'minis', group: 'mini',
+      title: 'Мини-сумка «Манки»', variant: 'фуксия',
+      price: 4200,
+      facts: ['14 × 20 см', 'Галантерейная кожа', 'Подклад из велюра', 'Длинный ремень'],
+      text: ['Мини-сумка «Манки» в этом цвете. Сошью под заказ.'],
+      photos: ['u-mini-fuchsia'],
+      ask: 'мини-сумка «Манки», цвет фуксия'
+    },
+    {
+      id: 'monki-burgundy', cat: 'minis', group: 'mini',
+      title: 'Мини-сумка «Манки»', variant: 'бургунди',
+      price: 4200,
+      facts: ['14 × 20 см', 'Галантерейная кожа', 'Подклад из велюра', 'Длинный ремень'],
+      text: ['Мини-сумка «Манки» в этом цвете. Сошью под заказ.'],
+      photos: ['u-mini-burgundy'],
+      ask: 'мини-сумка «Манки», цвет бургунди'
+    },
+    {
+      id: 'monki-sand', cat: 'minis', group: 'mini',
+      title: 'Мини-сумка «Манки»', variant: 'песочный беж',
+      price: 4200,
+      facts: ['14 × 20 см', 'Галантерейная кожа', 'Подклад из велюра', 'Длинный ремень'],
+      text: ['Мини-сумка «Манки» в этом цвете. Сошью под заказ.'],
+      photos: ['u-mini-sand'],
+      ask: 'мини-сумка «Манки», цвет песочный беж'
+    },
+    {
+      id: 'monki-cream', cat: 'minis', group: 'mini',
+      title: 'Мини-сумка «Манки»', variant: 'молочный',
+      price: 4200,
+      facts: ['14 × 20 см', 'Галантерейная кожа', 'Подклад из велюра', 'Длинный ремень'],
+      text: ['Мини-сумка «Манки» в этом цвете. Сошью под заказ.'],
+      photos: ['u-mini-cream'],
+      ask: 'мини-сумка «Манки», цвет молочный'
+    },
+    {
+      id: 'monki-graphite', cat: 'minis', group: 'mini',
+      title: 'Мини-сумка «Манки»', variant: 'графит',
+      price: 4200,
+      facts: ['14 × 20 см', 'Галантерейная кожа', 'Подклад из велюра', 'Длинный ремень'],
+      text: ['Мини-сумка «Манки» в этом цвете. Сошью под заказ.'],
+      photos: ['u-mini-graphite'],
+      ask: 'мини-сумка «Манки», цвет графит'
+    },
+    {
+      id: 'monki-black', cat: 'minis', group: 'mini',
+      title: 'Мини-сумка «Манки»', variant: 'чёрный',
+      price: 4200,
+      facts: ['14 × 20 см', 'Галантерейная кожа', 'Подклад из велюра', 'Длинный ремень'],
+      text: ['Мини-сумка «Манки» в этом цвете. Сошью под заказ.'],
+      photos: ['u-mini-black'],
+      ask: 'мини-сумка «Манки», цвет чёрный'
     },
 
     /* ───────── Рюкзаки ───────── */
@@ -343,6 +479,24 @@ window.KM_CATALOG = {
       text: ['Тёмно-серый, почти чёрный.', 'Сошью в этом цвете под заказ.'],
       photos: ['u-pack-graphite'],
       ask: 'рюкзак с листом, цвет графит'
+    },
+    {
+      id: 'backpack-blue', cat: 'backpacks', group: 'backpack',
+      title: 'Рюкзак с листом', variant: 'голубой',
+      price: 10000,
+      facts: ['25 × 32 см', 'Натуральная кожа'],
+      text: ['Светлый небесный.', 'Сошью в этом цвете под заказ.'],
+      photos: ['u-pack-blue'],
+      ask: 'рюкзак с листом, цвет голубой'
+    },
+    {
+      id: 'backpack-black', cat: 'backpacks', group: 'backpack',
+      title: 'Рюкзак с листом', variant: 'чёрный',
+      price: 10000,
+      facts: ['25 × 32 см', 'Натуральная кожа'],
+      text: ['Классический чёрный.', 'Сошью в этом цвете под заказ.'],
+      photos: ['u-pack-black'],
+      ask: 'рюкзак с листом, цвет чёрный'
     },
     {
       id: 'backpack-combo', cat: 'backpacks', group: 'backpack',
