@@ -23,7 +23,7 @@
     im.decoding = 'async';
     if (!eager) im.loading = 'lazy';
     im.alt = text; im.sizes = sizes;
-    im.srcset = 'img/' + f + '-480.webp 480w, img/' + f + '-800.webp 800w';
+    im.srcset = 'img/' + f + '-480.webp 480w, img/' + f + '-800.webp 800w, img/' + f + '-1280.webp 1280w';
     im.src = 'img/' + f + '-800.webp';
     soft(im);
     return im;
@@ -36,118 +36,79 @@
     im.onload = im.onerror = function () { im.classList.remove('wait'); };
   }
 
-  /* ── Выбор цвета ── */
-  var bags = K.items.filter(function (i) { return i.group === 'monstera'; });
-  var track = $('pick-track'), chips = $('chips'), tones = $('pick-tones'), names = $('pick-names'), cur = -1, slides = [];
-
   function chip(i, on) {
     var b = el('button'); b.type = 'button';
     b.style.backgroundImage = 'url(img/s/' + i.swatch + '.webp)';
     b.setAttribute('aria-label', i.variant); b.setAttribute('aria-pressed', String(!!on));
     return b;
   }
-  bags.forEach(function (i, n) {
-    var s = el('button'); s.type = 'button'; s.setAttribute('aria-label', 'Открыть: ' + alt(i));
-    s.appendChild(pic(i.photos[0], alt(i), '(min-width:860px) 52vw, 100vw'));
-    s.onclick = function () { if (n === cur) open(i.id); else go(n); };
-    track.appendChild(s); slides.push(s);
-    var c = chip(i); c.onclick = function () { go(n); }; chips.appendChild(c);
-    var t = el('i'); t.style.backgroundColor = i.tone; tones.appendChild(t);
-    names.appendChild(el('span', '', i.variant));
-  });
-  function step() { return slides[1].offsetLeft - slides[0].offsetLeft; }
-  function go(n) {
-    var far = Math.abs(n - cur) > 3;
-    track.scrollTo({ left: step() * n, behavior: calm || far ? 'auto' : 'smooth' });
-    if (far && !calm) names.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: 'ease-out' });
-  }
-  // фон, название и размер кадра идут за пальцем, а не за таймером
-  function paint() {
-    var pos = Math.max(0, Math.min(bags.length - 1, track.scrollLeft / step())), low = Math.floor(pos);
-    bags.forEach(function (_, k) {
-      var d = k - pos, near = Math.abs(d);
-      tones.children[k].style.opacity = k === low ? 1 : k === low + 1 ? pos - low : 0;
-      var nm = names.children[k];
-      nm.style.opacity = Math.max(0, 1 - near * 1.9);
-      nm.style.transform = calm ? 'none' : 'translateX(' + (d * 24).toFixed(1) + 'px)';
+
+  /* ── Главные модели: одна сцена — один цвет ── */
+  K.models.forEach(function (m, mi) {
+    var s = el('section', 'show' + (m.flip ? ' show--flip' : '')), cur = -1; s.id = m.id;
+    var stage = el('div', 'stage'), side = el('div', 'show__side'), h = el('h2', '', m.title);
+    h.id = m.id + '-title'; s.setAttribute('aria-labelledby', h.id);
+    stage.tabIndex = 0; stage.setAttribute('role', 'group'); stage.setAttribute('aria-label', 'Фото в разных цветах');
+    var line = el('div', 'show__line'), names = el('div', 'names'), live = el('p', 'vh'), pr = el('p', 'show__price');
+    names.setAttribute('aria-hidden', 'true'); live.setAttribute('aria-live', 'polite');
+    var chips = el('div', 'chips'); chips.setAttribute('role', 'group'); chips.setAttribute('aria-label', 'Цвет кожи');
+    var spec = el('p', 'show__spec', m.spec);
+    var btns = el('div', 'show__btns'), order = el('a', 'btn btn--tan', 'Заказать этот цвет'), all = el('button', 'btn btn--line');
+    all.type = 'button';
+    var total = K.items.filter(function (i) { return i.group === m.of; }).length;
+    all.textContent = 'Все цвета: ' + total;
+    btns.appendChild(order); btns.appendChild(all);
+    line.appendChild(names); line.appendChild(live); line.appendChild(pr);
+    [h, line, chips, el('p', 'show__lead', m.lead), spec, btns].forEach(function (x) { side.appendChild(x); });
+    s.appendChild(stage); s.appendChild(side); $('models').appendChild(s);
+
+    var its = m.scenes.map(function (sc, n) {
+      var i = byId[sc[1]], b = el('button', 'scene'); b.type = 'button'; b.setAttribute('aria-label', 'Открыть: ' + alt(i));
+      var im = pic(sc[0], alt(i), '(min-width:860px) 62vw, 125vw'); im.style.objectPosition = sc[2]; b.appendChild(im);
+      b.onclick = function () { if (n === cur) open(i.id, sc[0]); else go(n); };
+      stage.appendChild(b);
+      var c = chip(i); c.onclick = function () { go(n); }; chips.appendChild(c);
+      names.appendChild(el('span', '', i.variant));
+      return i;
     });
-    setColor(Math.round(pos));
-  }
-  function setColor(n) {
-    if (n === cur) return;
-    var i = bags[n]; cur = n;
-    $('pick-name').textContent = i.variant;
-    $('pick-price').textContent = price(i);
-    $('pick-order').href = tg(i.ask);
-    [].forEach.call(chips.children, function (c, k) { c.setAttribute('aria-pressed', String(k === n)); });
-  }
-  var busy = false;
-  track.addEventListener('scroll', function () {
-    if (!busy) { busy = true; requestAnimationFrame(function () { busy = false; paint(); }); }
-  }, { passive: true });
-  window.addEventListener('resize', function () { track.scrollLeft = step() * cur; paint(); });
-  $('pick-more').onclick = function () { open(bags[cur].id); };
-  paint();
-
-  /* ── В образе ── */
-  K.looks.forEach(function (l) {
-    var i = byId[l[1]], b = el('button'), c = el('span', 'cap'); b.type = 'button';
-    b.appendChild(pic(l[0], l[2] + (i.variant ? ', ' + i.variant : '') + ', в образе', '(min-width:860px) 372px, 74vw'));
-    c.appendChild(el('span', '', l[2])); c.appendChild(el('span', '', price(i))); b.appendChild(c);
-    b.onclick = function () { open(i.id, l[0]); };
-    $('looks').appendChild(b);
-  });
-
-  /* ── Каталог ── */
-  var tabs = $('tabs'), cats = $('cats'), tabOf = {};
-  K.categories.forEach(function (c) {
-    var a = el('a', '', c.tab || c.title); a.href = '#' + c.id; tabs.appendChild(a); tabOf[c.id] = a;
-    var rail = c.layout === 'rail';
-    var list = K.items.filter(function (i) { return i.cat === c.id && i.group !== 'monstera'; });
-    if (c.first) list.unshift(byId[c.first[1]]);
-    var s = el('section', 'cat' + (rail ? ' cat--rail' : '') + (c.flip ? ' cat--flip' : '')); s.id = c.id;
-    if (rail) {
-      var bg = el('button', 'big'); bg.type = 'button'; bg.setAttribute('aria-label', 'Открыть: ' + c.title);
-      bg.appendChild(pic(c.lead, c.title, '(min-width:860px) 600px, 100vw'));
-      bg.onclick = function () { open(c.of, c.lead); };
-      s.appendChild(bg);
+    function step() { return stage.children[1].offsetLeft - stage.children[0].offsetLeft; }
+    function go(n) {
+      var far = Math.abs(n - cur) > 2;
+      stage.scrollTo({ left: step() * n, behavior: calm || far ? 'auto' : 'smooth' });
+      if (far && !calm) stage.animate([{ opacity: .2 }, { opacity: 1 }], { duration: 320, easing: 'ease-out' });
     }
-    var h = el('div', 'cat__head'); h.appendChild(el('h2', '', c.title));
-    if (c.note) h.appendChild(el('p', '', c.note));
-    s.appendChild(h);
-    var g = el('div', rail ? 'rail' : 'grid' + (c.layout === 'three' ? ' grid--three' : ''));
-    list.forEach(function (i, n) {
-      var b = el('button', 'card'), w = el('span', 'card__img'), t = el('span', 'card__t'); b.type = 'button';
-      var lead = c.first && n === 0 ? c.first[0] : null;
-      w.appendChild(pic(lead || i.photos[0], alt(i), rail ? '250px' : n === 0 ? '(min-width:860px) 610px, 95vw' : '(min-width:860px) 300px, 46vw'));
-      t.appendChild(el('span', '', rail ? i.variant : i.title));
-      t.appendChild(el('span', 'card__sub', price(i)));
-      b.appendChild(w); b.appendChild(t);
-      b.onclick = function () { open(i.id, lead); };
-      // мышь: второе фото проявляется поверх первого
-      b.onpointerenter = function (e) {
-        if (e.pointerType !== 'mouse' || rail || lead || i.photos.length < 2 || w.children.length > 1) return;
-        var s2 = pic(i.photos[1], '', '(min-width:860px) 480px, 50vw', true); s2.className = 'card__two';
-        s2.decode().then(function () { w.appendChild(s2); s2.getBoundingClientRect(); w.classList.add('has-two'); }, function () {});
-      };
-      g.appendChild(b);
-    });
-    s.appendChild(g); cats.appendChild(s);
+    // название цвета идёт за пальцем, а не за таймером
+    function paint() {
+      var pos = Math.max(0, Math.min(its.length - 1, stage.scrollLeft / step())), n = Math.round(pos);
+      its.forEach(function (_, k) {
+        var d = k - pos, nm = names.children[k];
+        nm.style.opacity = Math.max(0, 1 - Math.abs(d) * 1.9);
+        nm.style.transform = calm ? 'none' : 'translateX(' + (d * 24).toFixed(1) + 'px)';
+      });
+      if (n === cur) return;
+      cur = n; live.textContent = its[n].variant; pr.textContent = price(its[n]); order.href = tg(its[n].ask);
+      [].forEach.call(chips.children, function (c, k) { c.setAttribute('aria-pressed', String(k === n)); });
+    }
+    var busy = false;
+    stage.addEventListener('scroll', function () { if (!busy) { busy = true; requestAnimationFrame(function () { busy = false; paint(); }); } }, { passive: true });
+    window.addEventListener('resize', function () { stage.scrollLeft = step() * cur; paint(); });
+    all.onclick = function () { open(its[cur].id, m.scenes[cur][0]); };
+    paint();
   });
-  var active;
-  function mark(id) {
-    if (id === active) return; active = id;
-    Object.keys(tabOf).forEach(function (k) { tabOf[k].setAttribute('aria-current', String(k === id)); });
-    var a = tabOf[id], box = tabs;
-    box.scrollTo({ left: a.offsetLeft - (box.clientWidth - a.offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth' });
-  }
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) mark(e.target.id); });
-    }, { rootMargin: '-80px 0px -75% 0px' });
-    [].forEach.call(cats.querySelectorAll('.cat'), function (s) { io.observe(s); });
-  }
-  mark(K.categories[0].id);
+
+  /* ── Другие изделия ── */
+  K.tiles.forEach(function (l, n) {
+    var i = byId[l[1]], b = el('button', 'tile'), w = el('span', 'tile__img'), t = el('span', 'tile__t'); b.type = 'button';
+    w.appendChild(pic(l[0], alt(i), n === 0 || n === 5 ? '(min-width:860px) 310px, 100vw' : '(min-width:860px) 310px, 50vw'));
+    t.appendChild(el('span', '', i.title)); t.appendChild(el('span', 'sub', price(i)));
+    b.appendChild(w); b.appendChild(t); b.onclick = function () { open(i.id, l[0]); };
+    $('tiles').appendChild(b);
+  });
+  K.list.forEach(function (id) {
+    var i = byId[id], li = el('li'), b = el('button'); b.type = 'button';
+    b.appendChild(el('span', '', i.title)); b.appendChild(el('span', 'sub', price(i)));
+    b.onclick = function () { open(id); }; li.appendChild(b); $('list').appendChild(li);
+  });
 
   [].forEach.call(document.querySelectorAll('main > section > img, .order img'), soft);
 
@@ -161,7 +122,7 @@
     $('sheet-price').textContent = price(i);
     $('sheet-order').href = tg(i.ask);
     gal.textContent = '';
-    ph.forEach(function (f, n) { gal.appendChild(pic(f, alt(i, n), '(min-width:860px) 590px, 100vw', n === 0)); });
+    ph.forEach(function (f, n) { gal.appendChild(pic(f, alt(i, n), '(min-width:860px) 720px, 100vw', n === 0)); });
     var th = $('gal-thumbs'); th.textContent = '';
     if (ph.length > 1) ph.forEach(function (f, n) {
       var b = el('button'); b.type = 'button'; b.setAttribute('aria-label', 'Фото ' + (n + 1));
@@ -178,7 +139,7 @@
     var dots = $('gal-dots'); dots.textContent = '';
     if (ph.length > 1) ph.forEach(function () { dots.appendChild(el('i')); });
     gal.scrollLeft = 0; count();
-    var sib = i.group === 'monstera' ? bags : K.items.filter(function (x) { return i.variant && x.group === i.group; });
+    var sib = K.items.filter(function (x) { return i.variant && x.group === i.group; });
     var box = $('sheet-colors'); box.textContent = '';
     box.className = 'chips chips--sheet';
     if (sib.length > 1) sib.forEach(function (x) {
@@ -205,8 +166,6 @@
     if (!sheet.open || !sheet.classList.contains('is-open')) return;
     sheet.classList.remove('is-open'); document.documentElement.style.overflow = '';
     closeT = setTimeout(function () { sheet.close(); }, 420);
-    // цвет, выбранный в карточке, остаётся выбранным и на странице
-    var n = bags.indexOf(shown); if (n >= 0 && n !== cur) { track.scrollLeft = step() * n; paint(); }
   }
 
   /* свайп вниз: пока палец на экране, карточка идёт за ним 1:1 */

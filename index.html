@@ -22,65 +22,37 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="fonts/Oranienbaum-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/GolosText-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=10">
+<link rel="stylesheet" href="css/style.css?v=13">
 </head>
 <body>
-<a class="skip" href="#catalog">Перейти к каталогу</a>
+<a class="skip" href="#monstera">Перейти к каталогу</a>
 
 <header class="hero" id="top">
-  <div class="hero__pic"><img src="img/hero.webp" width="1300" height="1300" fetchpriority="high" alt="Изумрудные рюкзак и сумка «Монстера» среди листьев в лесу"></div>
+  <div class="hero__pic"><img src="img/959_0-1280.webp" width="1280" height="1280" fetchpriority="high" alt="Кожаный рюкзак с клапаном в виде листа монстеры среди листьев"></div>
   <nav class="hero__nav" aria-label="Разделы">
-    <a href="#catalog">Каталог</a>
-    <a href="#about">О мастере</a>
-    <a href="#order">Как заказать</a>
+    <a href="#monstera">Сумки</a>
+    <a href="#backpacks">Рюкзаки</a>
+    <a href="#more">Аксессуары</a>
+    <a class="wide" href="#contacts">Контакты</a>
   </nav>
   <h1><span>Кожаная</span> <span>Монстера</span></h1>
   <div class="hero__text">
     <p>Авторские сумки и&nbsp;аксессуары из&nbsp;натуральной кожи. Ручная работа, пошив под&nbsp;заказ.</p>
-    <a class="btn btn--tan" href="#catalog">Смотреть каталог</a>
+    <a class="btn btn--tan" href="#monstera">Выбрать сумку</a>
   </div>
 </header>
 
 <main>
-  <section class="sig" aria-labelledby="sig-title">
-    <img class="sig__pic" src="img/403_0-800.webp" width="800" height="800" loading="lazy" decoding="async" alt="Зелёная сумка «Монстера» на девушке в льняном платье, оранжерея">
-    <div class="sig__text">
-      <h2 id="sig-title">Сумка «Монстера»</h2>
-      <p class="lead">Авторская работа. Клапан имеет перфорацию в&nbsp;виде листа монстеры и&nbsp;дополнен декоративной строчкой, повторяющей контуры листа.</p>
-      <p>В&nbsp;комплекте удобный регулируемый ремень и&nbsp;подвес.</p>
-      <ul class="spec">
-        <li>Натуральная кожа</li>
-        <li>26 × 20 см</li>
-        <li>Ремень 120 см</li>
-        <li>8 000 ₽</li>
-      </ul>
-    </div>
-  </section>
+  <div id="models"><noscript><p class="nojs">Каталог открывается с включённым JavaScript. Все работы есть <a href="https://t.me/KM_collectionKsu">в моём канале</a>.</p></noscript></div>
 
-  <section class="pick" id="monstera" aria-labelledby="pick-title">
-    <div class="pick__tones" id="pick-tones" aria-hidden="true"></div>
-    <div class="pick__track" id="pick-track" tabindex="0" aria-label="Фото сумки в разных цветах"></div>
-    <div class="pick__side">
-      <h2 class="pick__title" id="pick-title">Выберите свой цвет</h2>
-      <div class="pick__line"><div class="pick__names" id="pick-names" aria-hidden="true"></div><p class="vh" id="pick-name" aria-live="polite"></p><p class="pick__price" id="pick-price"></p></div>
-      <div class="chips" id="chips" role="group" aria-label="Цвет кожи"></div>
-      <a class="btn btn--light" id="pick-order" href="https://t.me/oksanabeelove">Заказать в этом цвете</a>
-      <button class="link" id="pick-more" type="button">Подробнее о сумке</button>
-    </div>
+  <section class="more" id="more" aria-labelledby="more-title">
+    <h2 id="more-title">Другие изделия</h2>
+    <div class="tiles" id="tiles"></div>
+    <ul class="list" id="list"></ul>
   </section>
-
-  <section class="looks" aria-labelledby="looks-title">
-    <h2 id="looks-title">На каждый день и&nbsp;в&nbsp;путешествие</h2>
-    <div class="looks__track" id="looks"></div>
-  </section>
-
-  <div id="catalog">
-    <nav class="tabs" aria-label="Разделы каталога"><div class="tabs__in" id="tabs"></div></nav>
-    <div id="cats"><noscript><p class="nojs">Каталог открывается с включённым JavaScript. Все работы есть <a href="https://t.me/KM_collectionKsu">в моём канале</a>.</p></noscript></div>
-  </div>
 
   <section class="about" id="about" aria-labelledby="about-title">
-    <img src="img/343_0-800.webp" width="800" height="800" loading="lazy" decoding="async" alt="Оксана в мастерской с обложками на паспорт в руках">
+    <img src="img/343_0-1280.webp" width="1280" height="1280" loading="lazy" decoding="async" alt="Оксана в мастерской с обложками на паспорт в руках">
     <div class="about__text">
       <h2 id="about-title">Здравствуйте, меня зовут Оксана</h2>
       <p class="lead">Я&nbsp;создаю аксессуары из&nbsp;кожи, которые не&nbsp;купишь в&nbsp;обычном магазине.</p>
@@ -102,7 +74,7 @@
   </section>
 
   <section class="end" id="contacts" aria-labelledby="end-title">
-    <img class="end__pic" src="img/end.webp" width="1300" height="1300" loading="lazy" decoding="async" alt="">
+    <img class="end__pic" src="img/959_1-1280.webp" width="1280" height="1280" loading="lazy" decoding="async" alt="">
     <div class="end__text">
       <h2 id="end-title">Связаться со&nbsp;мной</h2>
       <p>Чтобы заказать понравившуюся модель или&nbsp;уточнить все детали (размеры, цвет, сроки), пожалуйста, свяжитесь со&nbsp;мной удобным для&nbsp;вас способом.</p>
@@ -137,7 +109,7 @@
   </div>
 </dialog>
 
-<script src="js/catalog.js?v=11"></script>
-<script src="js/app.js?v=10"></script>
+<script src="js/catalog.js?v=13"></script>
+<script src="js/app.js?v=13"></script>
 </body>
 </html>
