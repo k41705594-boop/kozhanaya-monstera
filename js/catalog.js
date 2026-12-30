@@ -9,6 +9,9 @@
      text — описание; photos — имена фото, первое станет обложкой.
   Для моделей в нескольких цветах достаточно строки в списке цветов.
 
+  Изделия, цены и видимость цветов Оксана меняет в Google-таблице (настройка sheet ниже),
+  а этот файл остаётся запасным каталогом: он показывается, если таблица недоступна.
+
   Цены — из прайса, закреплённого в канале 7 ноября 2026 года.
 */
 (function () {
@@ -213,6 +216,13 @@
   );
 
   window.KM_CATALOG = {
+    /* Таблица Оксаны: ссылки «Опубликовать в интернете → CSV» на три листа.
+       Пусто — сайт берёт всё отсюда. Таблица недоступна или с ошибкой — тоже отсюда. */
+    sheet: {
+      items: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vS6j0Unsw_aepn5owiDjRv7IYQbDAVASjWtzgLTHZg8VVWEsSeSpCRELOVon3yy-HPKoMNVqCkoqR-k/pub?single=true&output=csv&gid=113453999',
+      colors: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vS6j0Unsw_aepn5owiDjRv7IYQbDAVASjWtzgLTHZg8VVWEsSeSpCRELOVon3yy-HPKoMNVqCkoqR-k/pub?single=true&output=csv&gid=1610344262',
+      models: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vS6j0Unsw_aepn5owiDjRv7IYQbDAVASjWtzgLTHZg8VVWEsSeSpCRELOVon3yy-HPKoMNVqCkoqR-k/pub?single=true&output=csv&gid=2045901265'
+    },
     contact: { user: 'oksanabeelove', hello: 'Здравствуйте! Интересует: ' },
     care: {
       shade: 'Первый кадр показывает модель в выбранном цвете, дальше идут фото готовых работ. Оттенок кожи может немного отличаться.',
