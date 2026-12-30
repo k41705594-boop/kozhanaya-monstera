@@ -122,7 +122,7 @@ figcaption b{font-weight:500;color:var(--light)}
 
 /* ── Контакты ── */
 .end{position:relative;isolation:isolate;overflow:hidden;color:var(--light);background:var(--forest);padding-top:88vw}
-.end__pic{position:absolute;z-index:-1;top:0;left:0;width:100%;aspect-ratio:1;object-fit:cover;-webkit-mask:linear-gradient(#000 62%,transparent);mask:linear-gradient(#000 62%,transparent)}
+.end__pic{position:absolute;z-index:-1;top:0;left:0;width:100%;aspect-ratio:1;object-fit:cover;-webkit-mask:linear-gradient(transparent,#000 16%,#000 62%,transparent);mask:linear-gradient(transparent,#000 16%,#000 62%,transparent)}
 .end__text{padding:0 var(--gut) 44px}
 .end p{margin:18px 0 26px;font-size:18px;max-width:32em}
 .end__btns{display:grid;gap:12px}
@@ -220,7 +220,7 @@ figcaption b{font-weight:500;color:var(--light)}
   .list li{break-inside:avoid}
 
   .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;padding:60px var(--gut) 40px 0}
-  .about img{width:min(100%,560px);margin:0;grid-column:2;grid-row:1;justify-self:center}
+  .about img{width:min(100%,560px);margin:0;grid-column:2;grid-row:1;justify-self:end}
   .about__text{padding:80px 24px 80px var(--gut)}
   .about p{margin-top:22px}
 
@@ -230,7 +230,7 @@ figcaption b{font-weight:500;color:var(--light)}
   .pal span{padding:4px 5px;border-radius:8px}
 
   .end{padding:0;min-height:680px;display:flex;align-items:center}
-  .end__pic{left:auto;right:0;width:62%;height:100%;aspect-ratio:auto;-webkit-mask:linear-gradient(90deg,transparent,#000 44%);mask:linear-gradient(90deg,transparent,#000 44%)}
+  .end__pic{left:auto;right:0;width:62%;height:100%;aspect-ratio:auto;-webkit-mask:linear-gradient(90deg,transparent,#000 44%),linear-gradient(transparent,#000 18%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 44%),linear-gradient(transparent,#000 18%,#000 88%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
   .end__text{padding:80px var(--gut);max-width:calc(var(--gut) + 600px);padding-right:0}
   .end p{font-size:20px}
   .end__btns{display:flex}
