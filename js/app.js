@@ -36,9 +36,12 @@
     im.onload = im.onerror = function () { im.classList.remove('wait'); };
   }
 
+  // образцы кожи — картинками, а не фоном: тёмный режим Samsung затемняет фоны и искажает цвет
+  function swatch(src) { var im = el('img', 'sw'); im.alt = ''; im.decoding = 'async'; im.draggable = false; im.src = src; return im; }
+
   function chip(i, on) {
     var b = el('button'); b.type = 'button';
-    b.style.backgroundImage = 'url(img/s/' + i.swatch + '.webp)';
+    b.appendChild(swatch('img/s/' + i.swatch + '.webp'));
     b.setAttribute('aria-label', i.variant); b.setAttribute('aria-pressed', String(!!on));
     return b;
   }
@@ -125,12 +128,12 @@
 
   [].forEach.call(document.querySelectorAll('main > section > img'), soft);
 
-  /* ── Палитра: 84 образца на одном листе 12 × 7; единица — на светлой коже номер тёмный ── */
-  '110111100001111100000000111110000000000110000110001100011011100001101011010000010010'.split('').forEach(function (l, n) {
-    var c = el('span', l === '1' ? 'dark' : '', n + 1);
-    c.style.backgroundPosition = (n % 12 / 11 * 100) + '% ' + (Math.floor(n / 12) / 6 * 100) + '%';
-    $('pal').appendChild(c);
-  });
+  /* ── Палитра: 84 образца на одном листе 12 × 7 ── */
+  for (var n = 0; n < 84; n++) {
+    var c = el('span'), leaf = swatch('img/palette.webp');
+    leaf.style.left = -(n % 12) * 100 + '%'; leaf.style.top = -Math.floor(n / 12) * 100 + '%';
+    c.appendChild(leaf); c.appendChild(el('b', '', n + 1)); $('pal').appendChild(c);
+  }
 
   /* ── Карточка изделия ── */
   var sheet = $('sheet'), gal = $('gal'), shown = null, closeT;
@@ -146,7 +149,7 @@
     var th = $('gal-thumbs'); th.textContent = '';
     if (ph.length > 1) ph.forEach(function (f, n) {
       var b = el('button'); b.type = 'button'; b.setAttribute('aria-label', 'Фото ' + (n + 1));
-      b.style.backgroundImage = 'url(img/' + f + '-480.webp)';
+      b.appendChild(swatch('img/' + f + '-480.webp'));
       b.onclick = function () { gal.scrollTo({ left: n * gal.clientWidth, behavior: calm ? 'auto' : 'smooth' }); };
       th.appendChild(b);
     });
