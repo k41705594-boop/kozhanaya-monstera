@@ -5,7 +5,7 @@
   var byId = {}; K.items.forEach(function (i) { byId[i.id] = i; });
 
   // короткие предлоги не остаются в конце строки
-  function nb(t) { return String(t).replace(/(^|[ «(\u00a0])([а-яё]{1,2}|под|для|без|при) (?=\S)/gi, '$1$2\u00a0'); }
+  function nb(t) { return String(t).replace(/(^|[ «(\u00a0])([а-яё]{1,2}|под|для|без|при) (?=\S)/gi, '$1$2\u00a0').replace(/(\d) (?=см)/g, '$1\u00a0'); }
   function el(tag, cls, text) {
     var e = document.createElement(tag);
     if (cls) e.className = cls;
@@ -43,73 +43,70 @@
     return b;
   }
 
-  /* ── Главные модели: одна сцена — один цвет ── */
-  K.models.forEach(function (m, mi) {
-    var s = el('section', 'show' + (m.flip ? ' show--flip' : '')), cur = -1, turn = 0; s.id = m.id;
-    var wrap = el('div', 'stage-w'), stage = el('div', 'stage'), side = el('div', 'show__side'), h = el('h2', '', m.title);
-    h.id = m.id + '-title'; s.setAttribute('aria-labelledby', h.id);
-    stage.tabIndex = 0; stage.setAttribute('role', 'group'); stage.setAttribute('aria-label', 'Фото в разных цветах');
-    var line = el('div', 'show__line'), names = el('div', 'names'), live = el('p', 'vh'), pr = el('p', 'show__price');
-    names.setAttribute('aria-hidden', 'true'); live.setAttribute('aria-live', 'polite');
-    var chips = el('div', 'chips'); chips.setAttribute('role', 'group'); chips.setAttribute('aria-label', 'Цвет кожи');
-    var spec = el('p', 'show__spec', m.spec);
-    var btns = el('div', 'show__btns'), order = el('a', 'btn btn--tan', 'Заказать этот цвет'), all = el('button', 'btn btn--line');
-    all.type = 'button';
-    var total = K.items.filter(function (i) { return i.group === m.of; }).length;
-    all.textContent = 'Все цвета: ' + total;
-    btns.appendChild(order); btns.appendChild(all);
-    line.appendChild(names); line.appendChild(live); line.appendChild(pr);
-    [h, line, chips, el('p', 'show__lead', m.lead), spec, btns].forEach(function (x) { side.appendChild(x); });
-    wrap.appendChild(stage); s.appendChild(wrap); s.appendChild(side); $('models').appendChild(s);
+  // новый кадр кладём, только когда он готов: дольше полутора секунд не ждём
+  function ready(im) {
+    im.loading = 'eager';
+    return Promise.race([im.decode ? im.decode().catch(function () {}) : 0, new Promise(function (r) { setTimeout(r, 1500); })]);
+  }
 
-    var its = m.scenes.map(function (sc, n) {
-      var i = byId[sc[1]], b = el('button', 'scene'); b.type = 'button'; b.setAttribute('aria-label', 'Открыть: ' + alt(i));
-      var im = pic(sc[0], alt(i), '(min-width:860px) 62vw, 125vw'); im.style.objectPosition = sc[2]; b.appendChild(im);
-      b.onclick = function () { if (n === cur) open(i.id, sc[0]); else go(n); };
-      stage.appendChild(b);
-      var c = chip(i); c.onclick = function () { go(n); }; chips.appendChild(c);
-      names.appendChild(el('span', '', i.variant));
-      return i;
-    });
-    function step() { return stage.children[1].offsetLeft - stage.children[0].offsetLeft; }
+  /* ── Главные модели: один кадр, меняется только цвет ── */
+  var SIZES = '(min-width:860px) 62vw, 100vw';
+  K.models.forEach(function (m) {
+    var s = el('section', 'show' + (m.flip ? ' show--flip' : '')), cur = -1, turn = 0, warm = false; s.id = m.id;
+    var its = K.items.filter(function (i) { return i.group === m.of; });
+    var wrap = el('div', 'stage-w'), stage = el('button', 'stage'), side = el('div', 'show__side'), h = el('h2', '', m.title);
+    stage.type = 'button';
+    h.id = m.id + '-title'; s.setAttribute('aria-labelledby', h.id);
+    var line = el('div', 'show__line'), name = el('p', 'show__name'), pr = el('p', 'show__price');
+    name.setAttribute('aria-live', 'polite');
+    var chips = el('div', 'chips'); chips.setAttribute('role', 'group'); chips.setAttribute('aria-label', 'Цвет кожи');
+    var btns = el('div', 'show__btns'), order = el('a', 'btn btn--tan', 'Заказать этот цвет'), all = el('button', 'btn btn--line', 'Подробнее');
+    all.type = 'button';
+    btns.appendChild(order); btns.appendChild(all);
+    line.appendChild(name); line.appendChild(pr);
+    [h, line, chips, el('p', 'show__lead', m.lead), el('p', 'show__spec', m.spec), btns].forEach(function (x) { side.appendChild(x); });
+    wrap.appendChild(stage); s.appendChild(wrap); s.appendChild(side); $('models').appendChild(s);
+    its.forEach(function (i, n) { var c = chip(i); c.onclick = function () { go(n); }; chips.appendChild(c); });
+
+    function frame(n) { var im = pic(its[n].photos[0], '', SIZES); im.style.objectPosition = m.at; return im; }
     function go(n) {
+      n = (n + its.length) % its.length;
       if (n === cur) return;
-      var im = stage.children[n].firstChild, my = ++turn;
-      mark(n);
-      im.loading = 'eager';
-      // ждём новое фото, чтобы не мелькала пустота; дольше секунды не держим
-      Promise.race([im.decode ? im.decode().catch(function () {}) : 0, new Promise(function (r) { setTimeout(r, 1000); })]).then(function () {
+      var i = its[n], first = cur < 0, my = ++turn, im = frame(n);
+      cur = n;
+      [].forEach.call(chips.children, function (c, k) { c.setAttribute('aria-pressed', String(k === n)); });
+      name.textContent = i.variant; pr.textContent = price(i); order.href = tg(i.ask);
+      stage.setAttribute('aria-label', 'Подробнее: ' + alt(i));
+      if (first) { stage.appendChild(im); return; }
+      im.classList.remove('wait'); im.onload = im.onerror = null;
+      heat();
+      ready(im).then(function () {
         if (my !== turn) return;
-        if (!calm) {
-          var ghost = stage.children[Math.max(0, cur)].firstChild.cloneNode();
-          ghost.className = 'ghost'; ghost.alt = ''; ghost.onload = null;
-          wrap.appendChild(ghost);
-          ghost.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' }).onfinish = function () { ghost.remove(); };
-          names.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease-out' });
-        }
-        stage.scrollTo({ left: step() * n, behavior: 'instant' });
-        paint();
+        stage.appendChild(im);
+        function clean() { while (im.previousSibling) im.previousSibling.remove(); }
+        if (calm) return clean();
+        // кадры совпадают до точки, поэтому на глазах перекрашивается только кожа
+        im.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 380, easing: 'ease-in-out' }).onfinish = function () { if (im.parentNode) clean(); };
       });
     }
-    function mark(n) { [].forEach.call(chips.children, function (c, k) { c.setAttribute('aria-pressed', String(k === n)); }); }
-    // название цвета идёт за пальцем, а не за таймером
-    function paint() {
-      var pos = Math.max(0, Math.min(its.length - 1, stage.scrollLeft / step())), n = Math.round(pos);
-      its.forEach(function (_, k) {
-        var d = k - pos, nm = names.children[k];
-        nm.style.opacity = Math.max(0, 1 - Math.abs(d) * 1.9);
-        nm.style.transform = calm ? 'none' : 'translateX(' + (d * 24).toFixed(1) + 'px)';
-      });
-      if (n === cur) return;
-      cur = n; live.textContent = its[n].variant; pr.textContent = price(its[n]); order.href = tg(its[n].ask);
-      mark(n);
+    // после первого касания тихо подгружаем остальные цвета, по одному
+    function heat() {
+      if (warm || (navigator.connection && navigator.connection.saveData)) return;
+      warm = true;
+      var k = 0;
+      (function next() { if (k >= its.length) return; var im = frame(k++); im.onload = im.onerror = next; im.loading = 'eager'; })();
     }
-    var busy = false;
-    stage.addEventListener('scroll', function () { if (!busy) { busy = true; requestAnimationFrame(function () { busy = false; paint(); }); } }, { passive: true });
-    stage.addEventListener('touchstart', function () { turn++; mark(cur); }, { passive: true });   // палец важнее нажатого цвета
-    window.addEventListener('resize', function () { stage.scrollLeft = step() * cur; paint(); });
-    all.onclick = function () { open(its[cur].id, m.scenes[cur][0]); };
-    paint();
+    // листать цвета можно и пальцем по фото
+    var t0 = null;
+    stage.addEventListener('touchstart', function (e) { t0 = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null; }, { passive: true });
+    stage.addEventListener('touchend', function (e) {
+      if (!t0) return;
+      var dx = e.changedTouches[0].clientX - t0.x, dy = e.changedTouches[0].clientY - t0.y; t0 = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) { if (e.cancelable) e.preventDefault(); go(cur + (dx < 0 ? 1 : -1)); }
+    });
+    stage.onclick = all.onclick = function () { open(its[cur].id); };
+    var start = its.findIndex(function (i) { return i.id === m.of + '-' + m.first; });
+    go(start < 0 ? 0 : start);
   });
 
   /* ── Другие изделия ── */
@@ -167,8 +164,28 @@
     box.className = 'chips chips--sheet';
     if (sib.length > 1) sib.forEach(function (x) {
       var b = chip(x, x === i);
-      b.onclick = function () { if (x === shown) return; history.replaceState({ item: x.id }, '', '#' + x.id); fill(x); centre(); };
+      b.onclick = function () { swap(x); };
       box.appendChild(b);
+    });
+  }
+  // другой цвет в карточке: старый кадр остаётся, пока не готов новый
+  var want = null;
+  function swap(x) {
+    if (x === want || (!want && x === shown)) return;
+    want = x;
+    [].forEach.call($('sheet-colors').children, function (c) { c.setAttribute('aria-pressed', String(c.getAttribute('aria-label') === x.variant)); });
+    var im = pic(x.photos[0], '', '(min-width:860px) 720px, 100vw', true);
+    ready(im).then(function () {
+      if (want !== x) return;
+      want = null;
+      if (!sheet.open) return;
+      var old = gal.children[Math.round(gal.scrollLeft / (gal.clientWidth || 1))], ghost = old && !calm ? old.cloneNode() : null, sc = $('sheet-colors').scrollLeft;
+      history.replaceState({ item: x.id }, '', '#' + x.id);
+      fill(x); $('sheet-colors').scrollLeft = sc;
+      gal.firstChild.classList.remove('wait');
+      if (!ghost) return;
+      ghost.className = 'ghost'; ghost.alt = ''; ghost.style.height = gal.clientHeight + 'px'; gal.parentNode.appendChild(ghost);
+      ghost.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380, easing: 'ease-in-out', fill: 'forwards' }).onfinish = function () { ghost.remove(); };
     });
   }
   function centre() { var b = $('sheet-colors').querySelector('[aria-pressed=true]'); if (b) b.parentNode.scrollLeft = b.offsetLeft - b.parentNode.clientWidth / 2 + 25; }
@@ -179,7 +196,7 @@
   }
   gal.addEventListener('scroll', count, { passive: true });
   function show(i, first) {
-    clearTimeout(closeT); fill(i, first);
+    clearTimeout(closeT); want = null; fill(i, first);
     $('sheet-scroll').scrollTop = 0;
     if (!sheet.open) { sheet.showModal(); document.documentElement.style.overflow = 'hidden'; }
     gal.scrollLeft = 0; centre();
