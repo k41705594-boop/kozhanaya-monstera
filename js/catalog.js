@@ -228,9 +228,7 @@
         lead: 'Компактная сумка для телефона, карт и ключей. Клапан в виде листа монстеры закрывается на поворотный замок.' }
     ],
     /* Плитка: [фото, изделие] */
-    tiles: [['1000_6', 'mini-shopper'], ['1000_5', 'planner-leaf'], ['1340_6', 'planner-a6'], ['791_1', 'glasses-case'], ['1275_4', 'phone-strap'], ['1340_7', 'cover-print'], ['664_0', 'croc'], ['1155_0', 'heart']],
-    /* Список без фото: фото откроются в карточке */
-    list: ['print-bag', 'painted-leaf', 'planner-a5', 'cover-leaf', 'cover-engraved', 'cardholder', 'bracelet', 'pendants', 'keyring'],
+    tiles: [['1000_6', 'mini-shopper'], ['429_5', 'print-bag'], ['1385_0', 'painted-leaf'], ['664_0', 'croc'], ['1145_3', 'keyring'], ['1340_7', 'cover-print'], ['1103_5', 'cover-leaf'], ['219_4', 'cover-engraved'], ['1000_5', 'planner-leaf'], ['1340_6', 'planner-a6'], ['654_3', 'pendants'], ['125_2', 'planner-a5'], ['791_1', 'glasses-case'], ['1275_4', 'phone-strap'], ['1326_0', 'cardholder'], ['97_0', 'bracelet'], ['1155_0', 'heart']],
     items: items
   };
 })();

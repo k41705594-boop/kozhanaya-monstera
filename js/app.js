@@ -115,15 +115,10 @@
   /* ── Другие изделия ── */
   K.tiles.forEach(function (l, n) {
     var i = byId[l[1]], b = el('button', 'tile'), w = el('span', 'tile__img'), t = el('span', 'tile__t'); b.type = 'button';
-    w.appendChild(pic(l[0], alt(i), n === 0 || n === 5 ? '(min-width:860px) 310px, 100vw' : '(min-width:860px) 310px, 50vw'));
+    w.appendChild(pic(l[0], alt(i), n % 5 === 0 && n < 11 ? (n ? '(min-width:860px) 310px, 100vw' : '(min-width:860px) 640px, 100vw') : '(min-width:860px) 310px, 50vw'));
     t.appendChild(el('span', '', i.title)); t.appendChild(el('span', 'sub', price(i)));
     b.appendChild(w); b.appendChild(t); b.onclick = function () { open(i.id, l[0]); };
     $('tiles').appendChild(b);
-  });
-  K.list.forEach(function (id) {
-    var i = byId[id], li = el('li'), b = el('button'); b.type = 'button';
-    b.appendChild(el('span', '', i.title)); b.appendChild(el('span', 'sub', price(i)));
-    b.onclick = function () { open(id); }; li.appendChild(b); $('list').appendChild(li);
   });
 
   [].forEach.call(document.querySelectorAll('main > section > img'), soft);
